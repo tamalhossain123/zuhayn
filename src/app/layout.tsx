@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MetaPixel from "@/components/MetaPixel";
 import { ContentProvider } from "@/lib/content";
 import Preloader from "@/components/Preloader";
 import { SITE, SERVICES } from "@/data/site";
@@ -148,6 +149,7 @@ export default function RootLayout({
         />
       </head>
       <body id="top">
+        <MetaPixel />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

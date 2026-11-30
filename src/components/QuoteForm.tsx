@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { SITE } from "@/data/site";
 import { API_BASE } from "@/lib/content";
+import { trackMetaEvent } from "@/lib/meta-track";
 import SvgArt from "./SvgArt";
 
 /**
@@ -68,6 +69,13 @@ export default function QuoteForm() {
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data && data.ok) {
+        // Meta Lead event, fired only after the lead is really stored.
+        // Email and phone go only to our CAPI endpoint, which hashes them.
+        trackMetaEvent(
+          "Lead",
+          { content_name: "Free Quote Request" },
+          { email: get("email"), phone: get("mobile") }
+        );
         form.reset();
         setNote({
           html: `Thanks, ${name}! Your request has been received. Our team will contact you shortly. For anything urgent, call <a href="${SITE.phoneHref}">${SITE.phoneDisplay}</a>.`,

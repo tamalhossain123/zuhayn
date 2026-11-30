@@ -13,6 +13,7 @@ import {
   type WorkSample,
 } from "@/data/site";
 import { useContent, useSite } from "@/lib/content";
+import { trackMetaEvent } from "@/lib/meta-track";
 import CountUp from "./CountUp";
 import QuoteForm from "./QuoteForm";
 import dynamic from "next/dynamic";
@@ -102,7 +103,17 @@ export function ServiceList() {
                 </li>
               ))}
             </ul>
-            <Link href="/contact" className="svc-arrow" aria-label={`Ask about ${s.title}`}>
+            <Link
+              href="/contact"
+              className="svc-arrow"
+              aria-label={`Ask about ${s.title}`}
+              onClick={() =>
+                trackMetaEvent("ViewContent", {
+                  content_name: s.title,
+                  content_category: "Service",
+                })
+              }
+            >
               <SvgArt index={0} />
             </Link>
             <p className="svc-desc">{s.description}</p>

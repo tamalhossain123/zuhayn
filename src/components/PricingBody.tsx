@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { SERVICES } from "@/data/site";
 import { useContent, type Pkg } from "@/lib/content";
+import { trackMetaEvent } from "@/lib/meta-track";
 import Reveal from "./Reveal";
 import { FaqList, SectionIntro } from "./Sections";
 
@@ -418,7 +419,16 @@ export default function PricingBody() {
                         <li key={f}>{f}</li>
                       ))}
                     </ul>
-                    <Link href="/contact" className="btn btn-primary price-cta">
+                    <Link
+                      href="/contact"
+                      className="btn btn-primary price-cta"
+                      onClick={() =>
+                        trackMetaEvent("ViewContent", {
+                          content_name: `${s.title} (${t.name})`,
+                          content_category: "Service",
+                        })
+                      }
+                    >
                       Get This Package
                     </Link>
                   </article>
